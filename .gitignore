@@ -1,0 +1,11 @@
+models/
+cache/
+work/
+takes/
+out/
+old/
+acestep.cpp/
+__pycache__/
+node_modules/
+*.tgz
+art/package/

@@ -1,0 +1,270 @@
+{
+ "id": "robin-dance",
+ "title": "The Robin Dance 🐦 Clap, Stomp, Flap & Spin | Dance Tutorial for Kids | Chirpleaf Club",
+ "card": [
+  "The Robin",
+  "Dance!"
+ ],
+ "song": {
+  "style": "Bouncy children's dance song, warm friendly female lead vocal singing very clearly, crisp diction, call and response feel, bright claps on the beat, acoustic guitar, marimba, tuba bass, playful brass, happy energetic, clean mix",
+  "bpm": 116,
+  "key": "G major",
+  "parts": [
+   {
+    "seconds": 50,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "Clap your hands, clap clap clap",
+        "scene": "move",
+        "move": "clap",
+        "card": "Clap!",
+        "bg": "party"
+       },
+       {
+        "sing": "Stomp your feet, stomp stomp stomp",
+        "scene": "move",
+        "move": "stomp",
+        "card": "Stomp!",
+        "bg": "track"
+       },
+       {
+        "sing": "Flap your wings, up and down",
+        "scene": "move",
+        "move": "flap",
+        "card": "Flap!",
+        "bg": "hill"
+       },
+       {
+        "sing": "Spin around, round and round",
+        "scene": "move",
+        "move": "spin",
+        "card": "Spin!",
+        "bg": "sunny"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "Do the robin dance with me",
+        "scene": "move",
+        "move": "robin",
+        "card": "Robin Dance!",
+        "bg": "stage"
+       },
+       {
+        "sing": "Clap and stomp, one two three",
+        "scene": "move",
+        "move": "clap",
+        "bg": "stage"
+       },
+       {
+        "sing": "Flap your wings and fly with me",
+        "scene": "move",
+        "move": "flap",
+        "bg": "stage"
+       },
+       {
+        "sing": "Do the robin dance with me",
+        "scene": "move",
+        "move": "robin",
+        "bg": "stage"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   },
+   {
+    "seconds": 50,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "Jump up high, touch the sky",
+        "scene": "move",
+        "move": "jump",
+        "card": "Jump!",
+        "bg": "play"
+       },
+       {
+        "sing": "Bend down low, touch your toes",
+        "scene": "move",
+        "move": "bend",
+        "card": "Bend!",
+        "bg": "meadow"
+       },
+       {
+        "sing": "Wiggle wiggle, side to side",
+        "scene": "move",
+        "move": "wiggle",
+        "card": "Wiggle!",
+        "bg": "picnic"
+       },
+       {
+        "sing": "Wave hello to all your friends",
+        "scene": "move",
+        "move": "wave",
+        "card": "Wave!",
+        "bg": "royal"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "Do the robin dance with me",
+        "scene": "move",
+        "move": "robin",
+        "card": "Robin Dance!",
+        "bg": "stage"
+       },
+       {
+        "sing": "Jump and wiggle, one two three",
+        "scene": "move",
+        "move": "wiggle",
+        "bg": "stage"
+       },
+       {
+        "sing": "Wave your wings and sing with me",
+        "scene": "move",
+        "move": "wave",
+        "bg": "stage"
+       },
+       {
+        "sing": "Do the robin dance with me",
+        "scene": "move",
+        "move": "robin",
+        "bg": "stage"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   },
+   {
+    "seconds": 50,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "Clap clap, stomp stomp, here we go",
+        "scene": "move",
+        "move": "stomp",
+        "card": "All together!",
+        "bg": "party"
+       },
+       {
+        "sing": "Jump up high and bend down low",
+        "scene": "move",
+        "move": "jump",
+        "card": "Jump!",
+        "bg": "party"
+       },
+       {
+        "sing": "Spin around and wiggle too",
+        "scene": "move",
+        "move": "spin",
+        "card": "Spin!",
+        "bg": "party"
+       },
+       {
+        "sing": "Now we freeze, just me and you",
+        "scene": "move",
+        "move": "freeze",
+        "card": "Freeze!",
+        "bg": "party"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "Do the robin dance with me",
+        "scene": "move",
+        "move": "robin",
+        "card": "Robin Dance!",
+        "bg": "stage"
+       },
+       {
+        "sing": "Clap and stomp, one two three",
+        "scene": "move",
+        "move": "clap",
+        "bg": "stage"
+       },
+       {
+        "sing": "Flap your wings and fly with me",
+        "scene": "move",
+        "move": "flap",
+        "bg": "stage"
+       },
+       {
+        "sing": "Do the robin dance with me",
+        "scene": "move",
+        "move": "robin",
+        "bg": "stage"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   }
+  ]
+ },
+ "thumb": {
+  "bg": "party",
+  "word": "DANCE!",
+  "color": "#8e5be0",
+  "sub": "Clap, Stomp, Spin",
+  "props": [
+   "F",
+   "H",
+   "X"
+  ],
+  "ps": 0.64
+ },
+ "description": "Dance along with Chirpleaf the little robin! 🐦💃 Learn every move one at a time, then put them all together in the Robin Dance.\n\nThe moves:\n👏 Clap your hands\n🦶 Stomp your feet\n🪽 Flap your wings\n🌀 Spin around\n🦘 Jump up high\n🙇 Bend down low\n🕺 Wiggle side to side\n👋 Wave hello\n🧊 And freeze!\n\nWhat children practise: listening for a cue, moving on the beat, balance, and counting to three.\n\nGrown-ups: clear a little space, and join in!\n\nOriginal song and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #DanceForKids #PreschoolSongs\n\nCharacter model based on \"Mango Bird\" by Miaru3d (sketchfab.com/miaru3d), CC BY 4.0, modified.",
+ "tags": [
+  "kids dance",
+  "dance for kids",
+  "dance tutorial for kids",
+  "action song",
+  "brain break",
+  "movement song",
+  "preschool dance",
+  "toddler dance",
+  "clap your hands",
+  "freeze dance",
+  "kids songs",
+  "chirpleaf club"
+ ],
+ "short_titles": [
+  "Clap, Stomp, Flap & Spin! 👏 Robin Dance Part 1 #Shorts",
+  "Jump, Bend, Wiggle & Wave! 🦘 Robin Dance Part 2 #Shorts",
+  "Can YOU freeze? 🧊 Robin Dance Part 3 #Shorts"
+ ],
+ "short_description": "Copy Chirpleaf's moves! 🐦 The full Robin Dance is on our channel.\n\nOriginal song and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #BrainBreak #Shorts\n\nCharacter model based on \"Mango Bird\" by Miaru3d (sketchfab.com/miaru3d), CC BY 4.0, modified."
+}

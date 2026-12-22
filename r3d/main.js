@@ -1,0 +1,13 @@
+import { T, C, mat, mesh, G } from './kit.js'; import { build } from './chirp.js'; import { P } from './props.js'; import { Font } from 'three/examples/jsm/loaders/FontLoader.js'; import FJ from './fredoka.json';
+const cv = document.createElement('canvas'); document.body.append(cv); const gl = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: true }); gl.setClearColor(0, 0); gl.outputColorSpace = T.LinearSRGBColorSpace;
+const D = 16, cam = new T.PerspectiveCamera(20, 1, 1, 80); const font = new Font(FJ);
+// W,H canvas px; k px per unit; base = px between the ground line and the bottom edge
+const view = (W, H, k, base) => { gl.setSize(W, H, false); cam.aspect = W / H; cam.fov = 2 * Math.atan(H / k / 2 / D) * 180 / Math.PI; const cy = H / 2 / k - base / k; cam.position.set(0, cy + 1.3, D); cam.lookAt(0, cy, 0); cam.updateProjectionMatrix(); };
+const shot = s => { gl.render(s, cam); return cv.toDataURL('image/png'); };
+export const glyph = (s, size, col, thin, o = {}) => { const g = new T.ExtrudeGeometry(font.generateShapes(s, size), { depth: thin ? size * .06 : size * .22, bevelEnabled: true, bevelThickness: size * (thin ? .03 : .05), bevelSize: size * (thin ? .015 : .008), bevelSegments: 5, curveSegments: 10 }); g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.max.x + b.min.x) / 2, -(b.max.y + b.min.y) / 2, -b.min.z / 2 - b.max.z / 2); return mesh(g, mat({ col, gloss: .45, rim: .4, ...o })); };
+const RS = new T.Scene(), R = build(); RS.add(R.root); const PS = {};
+window.robin = (qs, W = 700, H = 660, k = 125, b = 40) => { view(W, H, k, b); return qs.map(q => { R.pose(q); return shot(RS); }); };
+window.prop = (L, qs, W, H, k, b) => { if (!PS[L]) { const s = new T.Scene(), g = new T.Group(); s.add(g); const [n, c] = L.split(':'); PS[L] = { s, a: P[n](g, { glyph }, c) }; } view(W, H, k, b); return qs.map(q => { PS[L].a(q.p, q.t, (w, d) => q.w && q.w[w] !== undefined ? q.w[w] : d); return shot(PS[L].s); }); };
+// puffy 3D text: white backing plate + coloured face
+window.letter = (s, col, W, H, k, yaw = 0, size = 2, plate = 1) => { const sc = new T.Scene(), g = new T.Group(); sc.add(g); view(W, H, k, H / 2); if (plate) { const w = new T.ExtrudeGeometry(font.generateShapes(s, size), { depth: size * .1, bevelEnabled: true, bevelThickness: size * .05, bevelSize: size * .06, bevelSegments: 5, curveSegments: 10 }); w.computeBoundingBox(); const b = w.boundingBox; w.translate(-(b.max.x + b.min.x) / 2, -(b.max.y + b.min.y) / 2, -size * .28); g.add(mesh(w, mat({ col: '#ffffff', rim: .2, gloss: .2 }))); } g.add(glyph(s, size, col)); g.rotation.set(-.08, yaw, 0); return shot(sc); };
+window.ready = 1;

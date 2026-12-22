@@ -1,0 +1,384 @@
+{
+ "id": "abc",
+ "title": "Alphabet Garden 🌱 ABC Song for Kids | Learn Letters A to Z | Chirpleaf Club",
+ "song": {
+  "style": "Cheerful preschool nursery rhyme, warm friendly female lead vocal singing very clearly, crisp diction, simple catchy melody, ukulele, glockenspiel, soft hand claps, upright bass, light percussion, happy children's choir on the chorus, clean bright mix",
+  "bpm": 112,
+  "key": "C major",
+  "parts": [
+   {
+    "seconds": 64,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "A is for apple, shiny and red",
+        "prop": "A",
+        "bg": "orchard",
+        "big": "Aa",
+        "label": "apple"
+       },
+       {
+        "sing": "B is for butterfly over my head",
+        "prop": "B",
+        "bg": "meadow",
+        "big": "Bb",
+        "label": "butterfly"
+       },
+       {
+        "sing": "C is for carrot, crunchy and sweet",
+        "prop": "C",
+        "bg": "veg",
+        "big": "Cc",
+        "label": "carrot"
+       },
+       {
+        "sing": "D is for duck with two orange feet",
+        "prop": "D",
+        "bg": "pond",
+        "big": "Dd",
+        "label": "duck"
+       },
+       {
+        "sing": "E is for egg, so smooth and round",
+        "prop": "E",
+        "bg": "barn",
+        "big": "Ee",
+        "label": "egg"
+       },
+       {
+        "sing": "F is for frog, he jumps off the ground",
+        "prop": "F",
+        "bg": "pond",
+        "big": "Ff",
+        "label": "frog"
+       },
+       {
+        "sing": "G is for grapes, we count them all",
+        "prop": "G",
+        "bg": "orchard",
+        "big": "Gg",
+        "label": "grapes"
+       },
+       {
+        "sing": "H is for hen by the garden wall",
+        "prop": "H",
+        "bg": "wall",
+        "big": "Hh",
+        "label": "hen"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "A B C, sing with me",
+        "scene": "abc",
+        "bg": "party"
+       },
+       {
+        "sing": "In the garden, by the tree",
+        "scene": "garden",
+        "bg": "party"
+       },
+       {
+        "sing": "Clap your hands, one two three",
+        "scene": "clap",
+        "bg": "party"
+       },
+       {
+        "sing": "Alphabet garden, A to Z",
+        "scene": "atoz",
+        "bg": "party"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   },
+   {
+    "seconds": 64,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "I is for ice cream, cold and yum",
+        "prop": "I",
+        "bg": "picnic",
+        "big": "Ii",
+        "label": "ice cream"
+       },
+       {
+        "sing": "J is for jam on my little thumb",
+        "prop": "J",
+        "bg": "picnic",
+        "big": "Jj",
+        "label": "jam"
+       },
+       {
+        "sing": "K is for kite, way up in the sky",
+        "prop": "K",
+        "bg": "hill",
+        "big": "Kk",
+        "label": "kite"
+       },
+       {
+        "sing": "L is for ladybug, learning to fly",
+        "prop": "L",
+        "bg": "meadow",
+        "big": "Ll",
+        "label": "ladybug"
+       },
+       {
+        "sing": "M is for moon, so big and bright",
+        "prop": "M",
+        "bg": "night",
+        "big": "Mm",
+        "label": "moon"
+       },
+       {
+        "sing": "N is for nest, all warm at night",
+        "prop": "N",
+        "bg": "night",
+        "big": "Nn",
+        "label": "nest"
+       },
+       {
+        "sing": "O is for owl, sings hoo hoo",
+        "prop": "O",
+        "bg": "night",
+        "big": "Oo",
+        "label": "owl"
+       },
+       {
+        "sing": "P is for pumpkin, I see two",
+        "prop": "P",
+        "bg": "patch",
+        "big": "Pp",
+        "label": "pumpkin"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "A B C, sing with me",
+        "scene": "abc",
+        "bg": "party"
+       },
+       {
+        "sing": "In the garden, by the tree",
+        "scene": "garden",
+        "bg": "party"
+       },
+       {
+        "sing": "Clap your hands, one two three",
+        "scene": "clap",
+        "bg": "party"
+       },
+       {
+        "sing": "Alphabet garden, A to Z",
+        "scene": "atoz",
+        "bg": "party"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   },
+   {
+    "seconds": 50,
+    "flow": true,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "Q is for queen with a golden crown",
+        "prop": "Q",
+        "bg": "royal",
+        "big": "Qq",
+        "label": "queen"
+       },
+       {
+        "sing": "R is for raindrops falling down",
+        "prop": "R",
+        "bg": "rain",
+        "big": "Rr",
+        "label": "raindrops"
+       },
+       {
+        "sing": "S is for sun that warms my face",
+        "prop": "S",
+        "bg": "sunny",
+        "big": "Ss",
+        "label": "sun"
+       },
+       {
+        "sing": "T is for turtle who won the race",
+        "prop": "T",
+        "bg": "track",
+        "big": "Tt",
+        "label": "turtle"
+       },
+       {
+        "sing": "U is for umbrella, open it wide",
+        "prop": "U",
+        "bg": "rain",
+        "big": "Uu",
+        "label": "umbrella"
+       },
+       {
+        "sing": "V is for violin, music inside",
+        "prop": "V",
+        "bg": "stage",
+        "big": "Vv",
+        "label": "violin"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   },
+   {
+    "seconds": 50,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "W is for whale who waves hello",
+        "prop": "W",
+        "bg": "sea",
+        "big": "Ww",
+        "label": "whale"
+       },
+       {
+        "sing": "X is in fox with a tail aglow",
+        "prop": "X",
+        "bg": "woods",
+        "big": "Xx",
+        "label": "fox"
+       },
+       {
+        "sing": "Y is for yoyo, to and fro",
+        "prop": "Y",
+        "bg": "play",
+        "big": "Yy",
+        "label": "yoyo"
+       },
+       {
+        "sing": "Z is for zebra, way to go",
+        "prop": "Z",
+        "bg": "savanna",
+        "big": "Zz",
+        "label": "zebra"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "A B C, sing with me",
+        "scene": "abc",
+        "bg": "party"
+       },
+       {
+        "sing": "In the garden, by the tree",
+        "scene": "garden",
+        "bg": "party"
+       },
+       {
+        "sing": "Clap your hands, one two three",
+        "scene": "clap",
+        "bg": "party"
+       },
+       {
+        "sing": "Alphabet garden, A to Z",
+        "scene": "atoz",
+        "bg": "party"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   }
+  ]
+ },
+ "thumb": {
+  "bg": "meadow",
+  "big": "ABC",
+  "sub": "Alphabet Song!",
+  "props": [
+   "A",
+   "F",
+   "X"
+  ],
+  "ps": 0.64
+ },
+ "card": [
+  "Alphabet",
+  "Garden"
+ ],
+ "description": "Sing the alphabet from A to Z with Chirpleaf the little robin! 🌱🎶\n\nEvery letter has its own friend to meet: a shiny apple, a jumping frog, a sleepy moon, a whale who waves hello and a fox with a glowing tail. Watch each word light up as it is sung, clap along in the chorus and count the grapes.\n\nWhat children practise:\n• Letter names, big and small (Aa to Zz)\n• The first sound of familiar words\n• Counting to 5, clapping and moving to a steady beat\n\n0:00 Hello from the Alphabet Garden\n0:04 A to H\n0:59 I to P\n1:54 Q to Z\n\nGrown-ups: sing it together, then ask \"What else starts with this letter?\"\n\nOriginal song and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#ABCSong #LearnTheAlphabet #PreschoolSongs\n\nCharacter model based on \"Mango Bird\" by Miaru3d (sketchfab.com/miaru3d), CC BY 4.0, modified.",
+ "tags": [
+  "abc song",
+  "alphabet song",
+  "learn the alphabet",
+  "abc for kids",
+  "phonics",
+  "letters a to z",
+  "preschool songs",
+  "toddler learning",
+  "nursery rhymes",
+  "kids songs",
+  "chirpleaf club",
+  "alphabet garden",
+  "sing along"
+ ],
+ "short_titles": [
+  "A B C D E F G H 🍎🐸 ABC Song with Chirpleaf #Shorts",
+  "I J K L M N O P 🍦🌙 ABC Song with Chirpleaf #Shorts",
+  "Q to Z ☀️🦊 ABC Song with Chirpleaf #Shorts"
+ ],
+ "short_description": "Sing the ABCs with Chirpleaf the little robin! 🌱 The full A to Z song is on our channel.\n\nOriginal song and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#ABCSong #PreschoolSongs #Shorts\n\nCharacter model based on \"Mango Bird\" by Miaru3d (sketchfab.com/miaru3d), CC BY 4.0, modified.",
+ "shorts": [
+  [
+   0.0,
+   56.735
+  ],
+  [
+   56.685,
+   113.828
+  ],
+  [
+   113.778,
+   179.779
+  ]
+ ]
+}
