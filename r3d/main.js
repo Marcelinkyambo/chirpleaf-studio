@@ -1,4 +1,4 @@
-import { T, C, mat, mesh, G } from './kit.js'; import { build } from './chirp.js'; import { P } from './props.js'; import { Font } from 'three/examples/jsm/loaders/FontLoader.js'; import FJ from './fredoka.json';
+import { T, C, mat, mesh, G } from './kit.js'; import { build } from './chick.js'; import { P } from './props.js'; import { Font } from 'three/examples/jsm/loaders/FontLoader.js'; import FJ from './fredoka.json';
 const cv = document.createElement('canvas'); document.body.append(cv); const gl = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: true }); gl.setClearColor(0, 0); gl.outputColorSpace = T.LinearSRGBColorSpace;
 const D = 16, cam = new T.PerspectiveCamera(20, 1, 1, 80); const font = new Font(FJ);
 // W,H canvas px; k px per unit; base = px between the ground line and the bottom edge

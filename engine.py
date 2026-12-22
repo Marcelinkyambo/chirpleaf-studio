@@ -14,7 +14,7 @@ FMT = {"wide": dict(W=1920, H=1080, hz=532, k=165, robin=(430, 905), hero=(1290,
 RB = dict(W=840, H=800, k=150, b=48); WIDE = {"T": 1300, "Z": 1240, "K": 940, "P": 1000}; PK = 140
 def pbox(L): return WIDE.get(L, 900), (960 if L in "KY" else 860), PK, 60
 SKY = {"night": ("#1a2a6c", "#6f8fd6"), "rain": ("#8ba6c2", "#dfeaf0"), "patch": ("#f8b96e", "#fff0d2"), "woods": ("#fbc67e", "#fff1d8"), "savanna": ("#ffae54", "#ffeec4"), "royal": ("#b9a2f3", "#ffeaf3"), "stage": ("#3a2570", "#3a2570"), "sea": ("#5cc4f2", "#eafaff"), "sunny": ("#4fbdf2", "#fff3cc"), "hill": ("#4db4ee", "#e4f6fb")}
-FRIENDS = ["F", "H", "D"]; TROUPE = ["F", "H", "X", "D"]; LOOP = 90; HOLD = .5          # words, letter and lyric are gone half a second after their line
+FRIENDS = ["F", "H", "D"]; TROUPE = ["F", "H", "X", "D"]; LOOP = 90; HOLD = .5; cardcol = lambda q: [COL[2], COL[3], COL[1]][q["i"] % 3] if q["bg"] == "stage" else COL[q["i"] % 6]          # words, letter and lyric are gone half a second after their line
 
 class Show:
     def __init__(s, wd):
@@ -49,7 +49,7 @@ class Show:
     # ------------------------------------------------------------ what Chirpleaf does, moment by moment
     def target(s, t):
         i = s.at(t); q = s.shots[i]; p = t - q["a"]; bt = s.beat(t); hit = max(0, cos(bt * 2 * pi)); sway = sin(bt * pi)
-        P = dict(wl=.38 + .1 * hit, wr=.38 + .1 * hit, yaw=.12, lean=.05 * sway, sq=.045 * hit, lift=0, step=0, stride=0, lx=0, ly=0, nod=0, eyes="open", mouth=s.mouth(t), flap=.05 * hit, brow=.2)
+        P = dict(wl=.38 + .1 * hit, wr=.38 + .1 * hit, yaw=.12, lean=.05 * sway, sq=.045 * hit, lift=0, step=0, stride=0, lx=0, ly=0, nod=0, eyes="open", mouth=s.mouth(t), flap=.05 * hit, brow=.2, cl=0, co=0)
         walk = i > 0 and q["bg"] != s.shots[i - 1]["bg"] and p < .62
         if q["kind"] in ("title", "dance"):
             k = math.floor(bt / 2) % 2; P.update(wl=2.3 if k else 1.0, wr=1.0 if k else 2.3, lean=.14 * sway, lift=20 * abs(sin(bt * pi)), eyes="happy" if int(bt / 4) % 2 else "open", step=bt * pi, mouth=0 if q["kind"] == "dance" else .0)
@@ -59,7 +59,7 @@ class Show:
             l = s.L[q["i"]]; W = lambda w, d: (s.w(l, w, l["start"] + d) - q["a"]); sc = q["scene"]
             if sc == "move":
                 m = q["move"]; pr = smooth((p - .15) * 4); b2 = sin(bt * pi)
-                if m == "clap": c = 2.45 + .45 * cos(bt * 2 * pi); P.update(wl=c, wr=c, lift=16 * hit, eyes="happy")
+                if m == "clap": P.update(cl=1, co=.5 - .5 * cos(bt * 2 * pi), lift=16 * hit, eyes="happy")
                 elif m == "stomp": P.update(step=bt * pi, leg=2.6, lean=.13 * b2, wl=1.0 + .35 * b2, wr=1.0 - .35 * b2, sq=.09 * hit, brow=.8)
                 elif m == "march": P.update(step=bt * pi, leg=2.2, lift=10 * hit, wl=1.1 + .6 * b2, wr=1.1 - .6 * b2)
                 elif m == "flap": c = 1.55 + .95 * sin(bt * 2 * pi); P.update(wl=c, wr=c, lift=46 * abs(b2), eyes="happy")
@@ -75,12 +75,12 @@ class Show:
                     if p < z: P.update(wl=1.4 + .8 * b2, wr=1.4 - .8 * b2, lift=20 * abs(b2), step=bt * pi)
                     else: P.update(wl=2.5, wr=1.25, lean=.2, yaw=.3, eyes="open", brow=1, lift=0, sq=0, step=1.2, leg=2.2, flap=0, mouth=0, frozen=1)
                 elif m == "robin":
-                    k = int(bt / 2) % 4; P.update(**[dict(wl=2.45 + .4 * cos(bt * 2 * pi), wr=2.45 + .4 * cos(bt * 2 * pi)), dict(wl=1. + .35 * b2, wr=1. - .35 * b2, step=bt * pi, leg=2.2, lean=.12 * b2), dict(wl=1.55 + .9 * sin(bt * 2 * pi), wr=1.55 + .9 * sin(bt * 2 * pi), lift=40 * abs(b2)), dict(lean=.2 * sin(bt * 2 * pi), wl=1.4, wr=1.4)][k]); P["eyes"] = "happy" if k % 2 else "open"
+                    k = int(bt / 2) % 4; P.update(**[dict(cl=1, co=.5 - .5 * cos(bt * 2 * pi), lift=16 * hit), dict(wl=1. + .35 * b2, wr=1. - .35 * b2, step=bt * pi, leg=2.2, lean=.12 * b2), dict(wl=1.55 + .9 * sin(bt * 2 * pi), wr=1.55 + .9 * sin(bt * 2 * pi), lift=40 * abs(b2)), dict(lean=.2 * sin(bt * 2 * pi), wl=1.4, wr=1.4)][k]); P["eyes"] = "happy" if k % 2 else "open"
             if sc == "count": k = int(clamp((p - .6) * 2, 0, 9)); P.update(yaw=.5, wr=1.8 + .22 * sin(bt * 2 * pi), nod=.09 * hit, lx=.9, eyes="happy" if p > (q["b"] - q["a"]) - 1.1 else "open")
             if sc == "abc": P.update(wl=1.5 + .7 * sway, wr=1.5 - .7 * sway, lean=.13 * sway, lift=14 * abs(sin(bt * pi)), step=bt * pi, eyes="happy" if p > W("sing", 1.6) else "open")
             if sc == "garden": k = smooth((p - W("garden", .8)) * 3); P.update(wl=lerp(.5, 1.9, k), wr=lerp(.5, 1.9, k), yaw=.6 * sin(p * 1.6), ly=.5, lift=10 * hit)
             if sc == "clap":
-                o = min(max(0, p - W(x, 9)) for x in ("one", "two", "three")) if p > W("one", 1.8) else 9; n = [p - W(x, 9) for x in ("one", "two", "three")]; h = max([sin(clamp(x / .32) * pi) for x in n]); P.update(wl=2.45 + .42 * cos(bt * 2 * pi), wr=2.45 + .42 * cos(bt * 2 * pi), lift=58 * h, sq=-.06 * h + .04 * hit, eyes="happy", lean=.06 * sway)
+                o = min(max(0, p - W(x, 9)) for x in ("one", "two", "three")) if p > W("one", 1.8) else 9; n = [p - W(x, 9) for x in ("one", "two", "three")]; h = max([sin(clamp(x / .32) * pi) for x in n]); P.update(cl=1, co=.5 - .5 * cos(bt * 2 * pi), lift=58 * h, sq=-.06 * h + .04 * hit, eyes="happy", lean=.06 * sway)
             if sc == "atoz": k = clamp((p - W("a", 1.5)) / 1.1); P.update(yaw=.12 + 2 * pi * smooth(k), wl=1.2 + .9 * sin(k * pi), wr=1.2 + .9 * sin(k * pi), lift=46 * sin(clamp((p - W("z", 2.4)) / .4) * pi), eyes="happy" if k >= 1 else "open"); P["spin"] = 2 * pi if k >= 1 else 0
         else:
             l = s.L[q["i"]]; W = lambda w, d: (s.w(l, w, l["start"] + d) - q["a"]); L = q["prop"]; lab = W((q.get("label") or "~").split()[0][:4], .9); on = lambda w, d, r=6: smooth((p - W(w, d) + .08) * r)
@@ -117,7 +117,7 @@ class Show:
         """smooth the acting (overlap, springy sprout, natural blinks) and list every 3D frame that is needed"""
         rnd = random.Random(4); bl = []; t = 1.5
         while t < s.dur: bl.append(t); t += rnd.uniform(1.8, 4.2)
-        X = []; S = None; spr = vs = spx = vx = 0.; K = ("wl", "wr", "yaw", "lean", "sq", "lift", "lx", "ly", "nod", "flap", "brow", "stride", "mouth"); R = dict(wl=.34, wr=.34, yaw=.26, lean=.3, sq=.55, lift=.62, lx=.3, ly=.3, nod=.25, flap=.3, brow=.3, stride=.4, mouth=.6); base = 0.; hold = None
+        X = []; S = None; spr = vs = spx = vx = 0.; K = ("wl", "wr", "yaw", "lean", "sq", "lift", "lx", "ly", "nod", "flap", "brow", "stride", "mouth", "cl", "co"); R = dict(cl=.34, co=.62, wl=.34, wr=.34, yaw=.26, lean=.3, sq=.55, lift=.62, lx=.3, ly=.3, nod=.25, flap=.3, brow=.3, stride=.4, mouth=.6); base = 0.; hold = None
         for f in range(s.n):
             t = f / FPS; P = s.target(t)
             if S is None: S = {k: P[k] for k in K}
@@ -151,7 +151,7 @@ class Show:
             if not os.path.exists(f"{dir}/{id}.png"): J.append(dict(fn=fn, args=args, ids=[id], dir=dir, **k))
         for q in s.shots:
             if q.get("big"): add("letter", [q["big"], q["col"], 760, 460, 150], "L_" + q["big"] + q["col"][1:])
-            if q.get("card"): add("letter", [q["card"], COL[q["i"] % 6], min(1500, 230 + 150 * len(q["card"])), 380, 150, 0, 1.55], "K_" + re.sub(r"\W", "", q["card"]) + COL[q["i"] % 6][1:])
+            if q.get("card"): add("letter", [q["card"], COL[q["i"] % 6], min(1500, 230 + 150 * len(q["card"])), 380, 150, 0, 1.55], "K_" + re.sub(r"\W", "", q["card"]) + cardcol(q)[1:])
             if q.get("item"): add("prop", None, "i_" + q["item"]) if False else None
         for i in range(26): add("letter", [chr(65 + i), "#ffffff", 120, 120, 66, 0, 1.2, 0], "a_" + chr(65 + i))
         for i, c in enumerate("ABC123456789"): add("letter", [c, COL[i % 6], 420, 420, 150], "n_" + c)
@@ -385,17 +385,17 @@ class Film:
         F = s.F; W, H = F["W"], F["H"]; T = s.tall; l = s.sh.L[q["i"]]; mv = q["move"]; z = s.sh.w(l, "freeze"); ice = mv == "freeze" and t > (z or l["start"] + 1.2) + .12
         if ice: b0 = s.sh.beat((z or l["start"] + 1.2) + .12); bt = b0; fk = 20
         o = smooth((min(q["b"], l["end"] + HOLD) - t) / .14); c = q.get("card"); base = F["robin"][1]
-        for L, x, dy, k in zip(TROUPE, (.125, .285, .715, .875) if not T else (.13, .36, .64, .87), (0, -46, -46, 0) if not T else (-330, -385, -385, -330), (0, 1.1, 2.1, .6)):
+        for L, x, dy, k in zip(TROUPE if not T else ["F", "D"], (.125, .285, .715, .875) if not T else (.14, .86), (0, -46, -46, 0) if not T else (-330, -385, -385, -330), (0, 1.1, 2.1, .6)):
             sc = .80 if not T else .54; h = {"jump": 150 * abs(sin(bt * pi / 2)), "bend": 0, "sway": 8}.get(mv, 34 * abs(sin(bt * pi + k * .3))) * sc; ro = {"wiggle": .2 * sin(bt * 2 * pi), "sway": .16 * sin(bt * pi / 2), "stomp": .1 * sin(bt * pi)}.get(mv, .05 * sin(bt * pi + k)); sy = 1 - (.16 * (.5 - .5 * cos(bt * pi / 2)) if mv == "bend" else 0); sx = -1 if mv == "spin" and int(bt) % 2 else 1
             put(fr, s.shadow, x * W + ox, base + dy, .6 * sc); a = s.lp(L, fk); a = cv2.flip(a, 1) if sx < 0 else a; a = cv2.resize(a, None, fx=1, fy=sy) if sy < .995 else a; put(fr, a, x * W + ox, base + dy - h, sc, ro, .5, 1 - 40 / 640)
         if c and p > .1:
-            n = s.spr("K_" + re.sub(r"\W", "", c) + COL[q["i"] % 6][1:]); fit = min(1., (W - 120) / n.shape[1]) * (1 if not T else 1.1); fit = min(fit, (W - 70) / n.shape[1]); tw = s.sh.w(l, re.sub(r"\W", "", c.split()[0].lower())[:4], l["start"]); k = (t - tw + .1) / .5
+            n = s.spr("K_" + re.sub(r"\W", "", c) + cardcol(q)[1:]); fit = min(1., (W - 120) / n.shape[1]) * (1 if not T else 1.1); fit = min(fit, (W - 70) / n.shape[1]); tw = s.sh.w(l, re.sub(r"\W", "", c.split()[0].lower())[:4], l["start"]); k = (t - tw + .1) / .5
             if k > 0: put(fr, n, W / 2 + ox, (165 if not T else 330) - (0 if ice else 12 * abs(sin(bt * pi))), pop(k) * o * fit, 0 if ice else .03 * sin(bt * pi))
         key = {"spin": "round"}.get(mv, mv)[:4]; hits = [a for w, a, b in l["words"] if w.lower().startswith(key)]; hits = hits[1:] if len(hits) > 1 else []
         cnt = [a for w, a, b in l["words"] if w.lower().strip(",.!?") in ("one", "two", "three")]
         for j, a in enumerate(hits or cnt):
             k = (t - a + .04) / .4; e = smooth((a + .75 - t) / .15)
-            if k > 0 and e > 0 and j < 9: put(fr, s.spr(f"n_{j + 1}"), W / 2 + (-1) ** j * (300 if not T else 330) + ox, base - (430 if not T else 520), pop(k) * e * .62, .1 * sin(t * 5 + j)); [put(fr, s.spr("starffd23c"), W / 2 + ox + cos(m * pi / 4 + j) * (230 + 150 * k), base - 230 + sin(m * pi / 4 + j) * (200 + 120 * k), .2 * sin(clamp(k / 1.6) * pi)) for m in range(8)]
+            if k > 0 and e > 0 and j < 9: put(fr, s.spr(f"n_{j + 1}"), W / 2 + (-1) ** j * (390 if not T else 360) + ox, base - (520 if not T else 660), pop(k) * e * .62, .1 * sin(t * 5 + j)); [put(fr, s.spr("starffd23c"), W / 2 + ox + cos(m * pi / 4 + j) * (230 + 150 * k), base - 230 + sin(m * pi / 4 + j) * (200 + 120 * k), .2 * sin(clamp(k / 1.6) * pi)) for m in range(8)]
         if not ice:
             for j in range(6): e = (t * .22 + j / 6) % 1; put(fr, s.spr("note" + COL[j % 5][1:]), ((j * .37 + .12) % 1) * W + 30 * sin(t * 2 + j) + ox, H * (.6 - .5 * e), .3 * sin(e * pi), .25 * sin(t * 3 + j))
     def count(s, fr, q, t, p, bt, ox, i, fk):

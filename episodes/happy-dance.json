@@ -1,8 +1,8 @@
 {
- "id": "robin-dance",
- "title": "The Robin Dance 🐦 Clap, Stomp, Flap & Spin | Dance Tutorial for Kids | Chirpleaf Club",
+ "id": "happy-dance",
+ "title": "The Happy Dance 🐦 Clap, Stomp, Flap & Spin | Dance Tutorial for Kids | Chirpleaf Club",
  "card": [
-  "The Robin",
+  "The Happy",
   "Dance!"
  ],
  "song": {
@@ -53,10 +53,10 @@
       "tag": "Chorus",
       "lines": [
        {
-        "sing": "Do the robin dance with me",
+        "sing": "Do the happy dance with me",
         "scene": "move",
         "move": "robin",
-        "card": "Robin Dance!",
+        "card": "Happy Dance!",
         "bg": "stage"
        },
        {
@@ -72,7 +72,7 @@
         "bg": "stage"
        },
        {
-        "sing": "Do the robin dance with me",
+        "sing": "Do the happy dance with me",
         "scene": "move",
         "move": "robin",
         "bg": "stage"
@@ -127,10 +127,10 @@
       "tag": "Chorus",
       "lines": [
        {
-        "sing": "Do the robin dance with me",
+        "sing": "Do the happy dance with me",
         "scene": "move",
         "move": "robin",
-        "card": "Robin Dance!",
+        "card": "Happy Dance!",
         "bg": "stage"
        },
        {
@@ -146,7 +146,81 @@
         "bg": "stage"
        },
        {
-        "sing": "Do the robin dance with me",
+        "sing": "Do the happy dance with me",
+        "scene": "move",
+        "move": "robin",
+        "bg": "stage"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   },
+   {
+    "seconds": 50,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "March along, left and right",
+        "scene": "move",
+        "move": "march",
+        "card": "March!",
+        "bg": "hill"
+       },
+       {
+        "sing": "Reach up tall, touch the light",
+        "scene": "move",
+        "move": "reach",
+        "card": "Reach!",
+        "bg": "sunny"
+       },
+       {
+        "sing": "Sway like trees, to and fro",
+        "scene": "move",
+        "move": "sway",
+        "card": "Sway!",
+        "bg": "orchard"
+       },
+       {
+        "sing": "Clap your hands, nice and slow",
+        "scene": "move",
+        "move": "clap",
+        "card": "Clap!",
+        "bg": "barn"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "Do the happy dance with me",
+        "scene": "move",
+        "move": "robin",
+        "card": "Happy Dance!",
+        "bg": "stage"
+       },
+       {
+        "sing": "March and sway, one two three",
+        "scene": "move",
+        "move": "march",
+        "bg": "stage"
+       },
+       {
+        "sing": "Reach up high and sing with me",
+        "scene": "move",
+        "move": "reach",
+        "bg": "stage"
+       },
+       {
+        "sing": "Do the happy dance with me",
         "scene": "move",
         "move": "robin",
         "bg": "stage"
@@ -201,10 +275,10 @@
       "tag": "Chorus",
       "lines": [
        {
-        "sing": "Do the robin dance with me",
+        "sing": "Do the happy dance with me",
         "scene": "move",
         "move": "robin",
-        "card": "Robin Dance!",
+        "card": "Happy Dance!",
         "bg": "stage"
        },
        {
@@ -220,7 +294,7 @@
         "bg": "stage"
        },
        {
-        "sing": "Do the robin dance with me",
+        "sing": "Do the happy dance with me",
         "scene": "move",
         "move": "robin",
         "bg": "stage"
@@ -246,7 +320,7 @@
   ],
   "ps": 0.64
  },
- "description": "Dance along with Chirpleaf the little robin! 🐦💃 Learn every move one at a time, then put them all together in the Robin Dance.\n\nThe moves:\n👏 Clap your hands\n🦶 Stomp your feet\n🪽 Flap your wings\n🌀 Spin around\n🦘 Jump up high\n🙇 Bend down low\n🕺 Wiggle side to side\n👋 Wave hello\n🧊 And freeze!\n\nWhat children practise: listening for a cue, moving on the beat, balance, and counting to three.\n\nGrown-ups: clear a little space, and join in!\n\nOriginal song and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #DanceForKids #PreschoolSongs\n\nCharacter model based on \"Mango Bird\" by Miaru3d (sketchfab.com/miaru3d), CC BY 4.0, modified.",
+ "description": "Dance along with Chirpleaf! 🐦💃 Learn every move one at a time, then put them all together in the Happy Dance.\n\nThe moves:\n👏 Clap your hands\n🦶 Stomp your feet\n🪽 Flap your wings\n🌀 Spin around\n🦘 Jump up high\n🙇 Bend down low\n🕺 Wiggle side to side\n👋 Wave hello\n🥁 March along\n🌳 Sway like the trees\n🧊 And freeze!\n\nWhat children practise: listening for a cue, moving on the beat, balance, and counting to three.\n\nGrown-ups: clear a little space, and join in!\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #DanceForKids #PreschoolSongs",
  "tags": [
   "kids dance",
   "dance for kids",
@@ -262,9 +336,10 @@
   "chirpleaf club"
  ],
  "short_titles": [
-  "Clap, Stomp, Flap & Spin! 👏 Robin Dance Part 1 #Shorts",
-  "Jump, Bend, Wiggle & Wave! 🦘 Robin Dance Part 2 #Shorts",
-  "Can YOU freeze? 🧊 Robin Dance Part 3 #Shorts"
+  "Clap, Stomp, Flap & Spin! 👏 Happy Dance Part 1 #Shorts",
+  "Jump, Bend, Wiggle & Wave! 🦘 Happy Dance Part 2 #Shorts",
+  "March, Reach & Sway! 🌳 Happy Dance Part 3 #Shorts",
+  "Can YOU freeze? 🧊 Happy Dance Part 4 #Shorts"
  ],
- "short_description": "Copy Chirpleaf's moves! 🐦 The full Robin Dance is on our channel.\n\nOriginal song and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #BrainBreak #Shorts\n\nCharacter model based on \"Mango Bird\" by Miaru3d (sketchfab.com/miaru3d), CC BY 4.0, modified."
+ "short_description": "Copy Chirpleaf's moves! 🐦 The full Happy Dance is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #BrainBreak #Shorts"
 }
