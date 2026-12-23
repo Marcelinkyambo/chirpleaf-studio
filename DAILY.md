@@ -22,9 +22,14 @@ Copy the shape of `alphabet.json` or `happy-dance.json`. Four parts of 48-55 s (
 `python3 make.py episodes/<id>.json` (resumable; run it again if it stops). It sings, times, animates, films, makes the thumbnail and runs the 11-point check. Takes about 2 hours; start it detached (`setsid nohup ... &`) and wait in the foreground. Never sing and render at the same time: the machine has 7 GB of memory and the run gets killed. If it stops, start the same command again. To stop it on purpose, also run `pkill -f 'engine.py seg'`: leftover workers write to the same files as the next run.
 Look at 12 frames from each video before uploading: nothing cut off, no leftover lyric or picture, no bars, thumbnail readable.
 
-## 4. Publish
-Files with `passed: true` only. Run `./fit.sh` on the landscape file (GitHub takes files under 100 MB), then `./media.sh put` to get the public link, upload with Zapier YouTube "Upload Video" using the fields in `out/<id>/upload.json`, made for kids true. Post the landscape video first (`privacy_status` public, with its thumbnail). Give each Short `privacy_status` private plus `publish_at`, a random minute between 08:00 and 21:00 Kigali time at least 70 minutes apart: YouTube then publishes it by itself. YouTube accepts the time (checked 22 Dec 2026), but the first run must confirm that a Short really went public at its minute. Confirm each upload from the returned video id and status. Remove the file from the `media` branch afterwards.
-Say "published" only for a video YouTube confirms as public.
+## 4. Publish (Marcelin approved public posting with the yellow 3D chick on 23 Dec 2026)
+Zapier's free and trial plans allow 5 YouTube uploads in any 24 hours, so finished videos wait on a shelf and leave oldest first.
+1. `./fit.sh` the landscape file into `out/<id>/up/`, copy the Shorts and thumbnail there, then `python3 shelf.py add <id>`.
+2. `python3 shelf.py next` shows how many uploads are allowed now and their fields. If a slot opens within an hour, wait for it. Never try more than it allows: refused tries may count.
+3. `./media.sh put <those files>` for public links, then upload ONE AT A TIME with Zapier YouTube "Upload Video": made for kids true, category 27, language en. Landscape: public, with its thumbnail. Shorts: `privacy_status` private plus `publish_at`, random minutes between 08:00 and 21:00 Kigali, at least 70 minutes apart.
+4. After each one: `python3 shelf.py done <file> <videoId> <public or time>`. If a call fails, look at the channel's latest uploads before trying again, so nothing is posted twice.
+5. When all are confirmed: `./media.sh clear`.
+Say "published" only for a video YouTube confirms as public. At the next run, confirm the scheduled ones really went public.
 
 ## 5. Report
 One short message: what went live (links), what was held back and why, anything Marcelin must do.

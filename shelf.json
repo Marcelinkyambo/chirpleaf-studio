@@ -1,0 +1,222 @@
+{
+ "videos": [
+  {
+   "path": "out/abc/up/abc.mp4",
+   "set": "abc",
+   "format": "wide",
+   "title": "Alphabet Garden 🌱 ABC Song for Kids | Learn Letters A to Z | Chirpleaf Club",
+   "description": "Sing the alphabet from A to Z with Chirpleaf! 🌱🎶\n\nEvery letter has its own friend to meet: a shiny apple, a jumping frog, a sleepy moon, a whale who waves hello and a fox with a glowing tail. Watch each word light up as it is sung, clap along in the chorus and count the grapes.\n\nWhat children practise:\n• Letter names, big and small (Aa to Zz)\n• The first sound of familiar words\n• Counting to 5, clapping and moving to a steady beat\n\n0:00 Hello from the Alphabet Garden\n0:04 A to H\n0:59 I to P\n1:54 Q to Z\n\nGrown-ups: sing it together, then ask \"What else starts with this letter?\"\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#ABCSong #LearnTheAlphabet #PreschoolSongs",
+   "tags": [
+    "abc song",
+    "alphabet song",
+    "learn the alphabet",
+    "abc for kids",
+    "phonics",
+    "letters a to z",
+    "preschool songs",
+    "toddler learning",
+    "nursery rhymes",
+    "kids songs",
+    "chirpleaf club",
+    "alphabet garden",
+    "sing along"
+   ],
+   "thumbnail": "out/abc/up/abc.jpg",
+   "state": "waiting"
+  },
+  {
+   "path": "out/happy-dance/up/happy-dance.mp4",
+   "set": "happy-dance",
+   "format": "wide",
+   "title": "The Happy Dance 🐦 Clap, Stomp, Flap & Spin | Dance Tutorial for Kids | Chirpleaf Club",
+   "description": "Dance along with Chirpleaf! 🐦💃 Learn every move one at a time, then put them all together in the Happy Dance.\n\nThe moves:\n👏 Clap your hands\n🦶 Stomp your feet\n🪽 Flap your wings\n🌀 Spin around\n🦘 Jump up high\n🙇 Bend down low\n🕺 Wiggle side to side\n👋 Wave hello\n🥁 March along\n🌳 Sway like the trees\n🧊 And freeze!\n\nWhat children practise: listening for a cue, moving on the beat, balance, and counting to three.\n\nGrown-ups: clear a little space, and join in!\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #DanceForKids #PreschoolSongs",
+   "tags": [
+    "kids dance",
+    "dance for kids",
+    "dance tutorial for kids",
+    "action song",
+    "brain break",
+    "movement song",
+    "preschool dance",
+    "toddler dance",
+    "clap your hands",
+    "freeze dance",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": "out/happy-dance/up/happy-dance.jpg",
+   "state": "waiting"
+  },
+  {
+   "path": "out/abc/up/abc_short1.mp4",
+   "set": "abc",
+   "format": "tall",
+   "title": "A B C D E F G H 🍎🐸 ABC Song with Chirpleaf #Shorts",
+   "description": "Sing the ABCs with Chirpleaf! 🌱 The full A to Z song is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#ABCSong #PreschoolSongs #Shorts",
+   "tags": [
+    "abc song",
+    "alphabet song",
+    "learn the alphabet",
+    "abc for kids",
+    "phonics",
+    "letters a to z",
+    "preschool songs",
+    "toddler learning",
+    "nursery rhymes",
+    "kids songs",
+    "chirpleaf club",
+    "alphabet garden",
+    "sing along"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  },
+  {
+   "path": "out/happy-dance/up/happy-dance_short1.mp4",
+   "set": "happy-dance",
+   "format": "tall",
+   "title": "Clap, Stomp, Flap & Spin! 👏 Happy Dance Part 1 #Shorts",
+   "description": "Copy Chirpleaf's moves! 🐦 The full Happy Dance is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #BrainBreak #Shorts",
+   "tags": [
+    "kids dance",
+    "dance for kids",
+    "dance tutorial for kids",
+    "action song",
+    "brain break",
+    "movement song",
+    "preschool dance",
+    "toddler dance",
+    "clap your hands",
+    "freeze dance",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  },
+  {
+   "path": "out/abc/up/abc_short2.mp4",
+   "set": "abc",
+   "format": "tall",
+   "title": "I J K L M N O P 🍦🌙 ABC Song with Chirpleaf #Shorts",
+   "description": "Sing the ABCs with Chirpleaf! 🌱 The full A to Z song is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#ABCSong #PreschoolSongs #Shorts",
+   "tags": [
+    "abc song",
+    "alphabet song",
+    "learn the alphabet",
+    "abc for kids",
+    "phonics",
+    "letters a to z",
+    "preschool songs",
+    "toddler learning",
+    "nursery rhymes",
+    "kids songs",
+    "chirpleaf club",
+    "alphabet garden",
+    "sing along"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  },
+  {
+   "path": "out/happy-dance/up/happy-dance_short2.mp4",
+   "set": "happy-dance",
+   "format": "tall",
+   "title": "Jump, Bend, Wiggle & Wave! 🦘 Happy Dance Part 2 #Shorts",
+   "description": "Copy Chirpleaf's moves! 🐦 The full Happy Dance is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #BrainBreak #Shorts",
+   "tags": [
+    "kids dance",
+    "dance for kids",
+    "dance tutorial for kids",
+    "action song",
+    "brain break",
+    "movement song",
+    "preschool dance",
+    "toddler dance",
+    "clap your hands",
+    "freeze dance",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  },
+  {
+   "path": "out/abc/up/abc_short3.mp4",
+   "set": "abc",
+   "format": "tall",
+   "title": "Q to Z ☀️🦊 ABC Song with Chirpleaf #Shorts",
+   "description": "Sing the ABCs with Chirpleaf! 🌱 The full A to Z song is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#ABCSong #PreschoolSongs #Shorts",
+   "tags": [
+    "abc song",
+    "alphabet song",
+    "learn the alphabet",
+    "abc for kids",
+    "phonics",
+    "letters a to z",
+    "preschool songs",
+    "toddler learning",
+    "nursery rhymes",
+    "kids songs",
+    "chirpleaf club",
+    "alphabet garden",
+    "sing along"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  },
+  {
+   "path": "out/happy-dance/up/happy-dance_short3.mp4",
+   "set": "happy-dance",
+   "format": "tall",
+   "title": "March, Reach & Sway! 🌳 Happy Dance Part 3 #Shorts",
+   "description": "Copy Chirpleaf's moves! 🐦 The full Happy Dance is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #BrainBreak #Shorts",
+   "tags": [
+    "kids dance",
+    "dance for kids",
+    "dance tutorial for kids",
+    "action song",
+    "brain break",
+    "movement song",
+    "preschool dance",
+    "toddler dance",
+    "clap your hands",
+    "freeze dance",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  },
+  {
+   "path": "out/happy-dance/up/happy-dance_short4.mp4",
+   "set": "happy-dance",
+   "format": "tall",
+   "title": "Can YOU freeze? 🧊 Happy Dance Part 4 #Shorts",
+   "description": "Copy Chirpleaf's moves! 🐦 The full Happy Dance is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#KidsDance #BrainBreak #Shorts",
+   "tags": [
+    "kids dance",
+    "dance for kids",
+    "dance tutorial for kids",
+    "action song",
+    "brain break",
+    "movement song",
+    "preschool dance",
+    "toddler dance",
+    "clap your hands",
+    "freeze dance",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  }
+ ],
+ "uploads": [
+  1797959330.0,
+  1797961653.0,
+  1797961662.0,
+  1797961683.0,
+  1797997800.0
+ ]
+}
