@@ -22,7 +22,9 @@
     "sing along"
    ],
    "thumbnail": "out/abc/up/abc.jpg",
-   "state": "waiting"
+   "state": "uploaded",
+   "id": "hPig2pW7WQA",
+   "when": "public"
   },
   {
    "path": "out/happy-dance/up/happy-dance.mp4",
@@ -45,7 +47,9 @@
     "chirpleaf club"
    ],
    "thumbnail": "out/happy-dance/up/happy-dance.jpg",
-   "state": "waiting"
+   "state": "uploaded",
+   "id": "ZmJFB_2bvCI",
+   "when": "public"
   },
   {
    "path": "out/abc/up/abc_short1.mp4",
@@ -69,7 +73,9 @@
     "sing along"
    ],
    "thumbnail": null,
-   "state": "waiting"
+   "state": "uploaded",
+   "id": "Xp4gETOusOA",
+   "when": "2026-12-23 20:58"
   },
   {
    "path": "out/happy-dance/up/happy-dance_short1.mp4",
@@ -92,7 +98,9 @@
     "chirpleaf club"
    ],
    "thumbnail": null,
-   "state": "waiting"
+   "state": "uploaded",
+   "id": "yveYiHpNRQM",
+   "when": "2026-12-24 09:44"
   },
   {
    "path": "out/abc/up/abc_short2.mp4",
@@ -217,6 +225,10 @@
   1797961653.0,
   1797961662.0,
   1797961683.0,
-  1797997800.0
+  1797997800.0,
+  1798048658.0096245,
+  1798048692.7257957,
+  1798048724.3394518,
+  1798048811.4691927
  ]
 }
