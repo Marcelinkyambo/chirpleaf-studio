@@ -14,7 +14,7 @@ FMT = {"wide": dict(W=1920, H=1080, hz=532, k=165, robin=(430, 905), hero=(1290,
 RB = dict(W=840, H=800, k=150, b=48); WIDE = {"T": 1300, "Z": 1240, "K": 940, "P": 1000}; PK = 140
 def pbox(L): return WIDE.get(L, 900), (960 if L in "KY" else 860), PK, 60
 SKY = {"night": ("#1a2a6c", "#6f8fd6"), "rain": ("#8ba6c2", "#dfeaf0"), "patch": ("#f8b96e", "#fff0d2"), "woods": ("#fbc67e", "#fff1d8"), "savanna": ("#ffae54", "#ffeec4"), "royal": ("#b9a2f3", "#ffeaf3"), "stage": ("#3a2570", "#3a2570"), "sea": ("#5cc4f2", "#eafaff"), "sunny": ("#4fbdf2", "#fff3cc"), "hill": ("#4db4ee", "#e4f6fb")}
-FRIENDS = ["F", "H", "D"]; TROUPE = ["F", "H", "X", "D"]; LOOP = 90; HOLD = .5; cardcol = lambda q: [COL[2], COL[3], COL[1]][q["i"] % 3] if q["bg"] == "stage" else COL[q["i"] % 6]          # words, letter and lyric are gone half a second after their line
+FRIENDS = ["F", "H", "D"]; TROUPE = ["F", "H", "X", "D"]; LOOP = 90; HOLD = .5; cardcol = lambda q: ["#ffcf33", "#3fbdf2", "#7ad451"][q["i"] % 3] if q["bg"] == "stage" else COL[q["i"] % 6]          # words, letter and lyric are gone half a second after their line
 
 class Show:
     def __init__(s, wd):
@@ -151,7 +151,7 @@ class Show:
             if not os.path.exists(f"{dir}/{id}.png"): J.append(dict(fn=fn, args=args, ids=[id], dir=dir, **k))
         for q in s.shots:
             if q.get("big"): add("letter", [q["big"], q["col"], 760, 460, 150], "L_" + q["big"] + q["col"][1:])
-            if q.get("card"): add("letter", [q["card"], COL[q["i"] % 6], min(1500, 230 + 150 * len(q["card"])), 380, 150, 0, 1.55], "K_" + re.sub(r"\W", "", q["card"]) + cardcol(q)[1:])
+            if q.get("card"): add("letter", [q["card"], cardcol(q), min(1500, 230 + 150 * len(q["card"])), 380, 150, 0, 1.55], "K_" + re.sub(r"\W", "", q["card"]) + cardcol(q)[1:])
             if q.get("item"): add("prop", None, "i_" + q["item"]) if False else None
         for i in range(26): add("letter", [chr(65 + i), "#ffffff", 120, 120, 66, 0, 1.2, 0], "a_" + chr(65 + i))
         for i, c in enumerate("ABC123456789"): add("letter", [c, COL[i % 6], 420, 420, 150], "n_" + c)

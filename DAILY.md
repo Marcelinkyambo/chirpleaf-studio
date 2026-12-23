@@ -19,7 +19,7 @@ Copy the shape of `alphabet.json` or `happy-dance.json`. Four parts of 48-55 s (
 - Metadata: title under 90 characters with the search phrase first, a description that says what the child practises, 10-13 tags, 3 hashtags, short_titles, and the AI-tools line. Call him Chirpleaf, never a robin: on screen he is a yellow chick.
 
 ## 3. Make it
-`python3 make.py episodes/<id>.json` (resumable; run it again if it stops). It sings, times, animates, films, makes the thumbnail and runs the 11-point check. Takes about 2 hours; start it detached (`setsid nohup ... &`) and wait in the foreground. Never sing and render at the same time: the machine has 7 GB of memory and the run gets killed. If it stops, start the same command again.
+`python3 make.py episodes/<id>.json` (resumable; run it again if it stops). It sings, times, animates, films, makes the thumbnail and runs the 11-point check. Takes about 2 hours; start it detached (`setsid nohup ... &`) and wait in the foreground. Never sing and render at the same time: the machine has 7 GB of memory and the run gets killed. If it stops, start the same command again. To stop it on purpose, also run `pkill -f 'engine.py seg'`: leftover workers write to the same files as the next run.
 Look at 12 frames from each video before uploading: nothing cut off, no leftover lyric or picture, no bars, thumbnail readable.
 
 ## 4. Publish
