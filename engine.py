@@ -154,7 +154,7 @@ class Show:
             if q.get("card"): add("letter", [q["card"], cardcol(q), min(1500, 230 + 150 * len(q["card"])), 380, 150, 0, 1.55], "K_" + re.sub(r"\W", "", q["card"]) + cardcol(q)[1:])
             if q.get("item"): add("prop", None, "i_" + q["item"]) if False else None
         for i in range(26): add("letter", [chr(65 + i), "#ffffff", 120, 120, 66, 0, 1.2, 0], "a_" + chr(65 + i))
-        for i, c in enumerate("ABC123456789"): add("letter", [c, COL[i % 6], 420, 420, 150], "n_" + c)
+        for i, c in enumerate(list("ABC123456789") + ["10"]): add("letter", [c, COL[i % 6], 420 if len(c) < 2 else 620, 420, 150], "n_" + c)
         for i, c in enumerate(["#ff7fa0", "#ffa23d", "#b98cf2", "#5cc3ee", "#ff8a6b"]): J += [dict(fn="prop", L=f"flower:{c}", args=[420, 460, 150, 40], poses=[dict(p=9, t=1.)], ids=[f"fl{i}"], dir=A + "/spr")] if not os.path.exists(f"{A}/spr/fl{i}.png") else []
         for i, c in enumerate(["#6dbb3c", "#93d65c", "#f2a534"]): J += [dict(fn="prop", L=f"leafone:{c}", args=[240, 160, 110, 40], poses=[dict(p=9, t=1.)], ids=[f"lf{i}"], dir=A + "/spr")] if not os.path.exists(f"{A}/spr/lf{i}.png") else []
         if not os.path.exists(f"{A}/spr/boat.png"): J.append(dict(fn="prop", L="boat", args=[620, 330, 165, 30], poses=[dict(p=9, t=1.)], ids=["boat"], dir=A + "/spr"))
@@ -390,8 +390,9 @@ class Film:
             put(fr, s.shadow, x * W + ox, base + dy, .6 * sc); a = s.lp(L, fk); a = cv2.flip(a, 1) if sx < 0 else a; a = cv2.resize(a, None, fx=1, fy=sy) if sy < .995 else a; put(fr, a, x * W + ox, base + dy - h, sc, ro, .5, 1 - 40 / 640)
         if c and p > .1:
             n = s.spr("K_" + re.sub(r"\W", "", c) + cardcol(q)[1:]); fit = min(1., (W - 120) / n.shape[1]) * (1 if not T else 1.1); fit = min(fit, (W - 70) / n.shape[1]); tw = s.sh.w(l, re.sub(r"\W", "", c.split()[0].lower())[:4], l["start"]); k = (t - tw + .1) / .5
-            if k > 0: put(fr, n, W / 2 + ox, (165 if not T else 330) - (0 if ice else 12 * abs(sin(bt * pi))), pop(k) * o * fit, 0 if ice else .03 * sin(bt * pi))
-        key = {"spin": "round"}.get(mv, mv)[:4]; hits = [a for w, a, b in l["words"] if w.lower().startswith(key)]; hits = hits[1:] if len(hits) > 1 else []
+            side = mv == "jump" and not T; fit = min(fit, (.32 * W if side else W - 130) / n.shape[1])      # a jumping singer would cover a title above his head
+            if k > 0: put(fr, n, (W / 2 if not side else .19 * W) + ox, (165 if not T else 330) + 95 * side - (0 if ice else 12 * abs(sin(bt * pi))), min(1.08, pop(k)) * o * fit, 0 if ice else .03 * sin(bt * pi))
+        key = {"spin": "round"}.get(mv, mv)[:4]; hits = [a for w, a, b in l["words"] if w.lower().startswith(key)]; hits = hits[1:] if len(hits) > 2 else []
         cnt = [a for w, a, b in l["words"] if w.lower().strip(",.!?") in ("one", "two", "three")]
         for j, a in enumerate(hits or cnt):
             k = (t - a + .04) / .4; e = smooth((a + .75 - t) / .15)
@@ -400,12 +401,12 @@ class Film:
             for j in range(6): e = (t * .22 + j / 6) % 1; put(fr, s.spr("note" + COL[j % 5][1:]), ((j * .37 + .12) % 1) * W + 30 * sin(t * 2 + j) + ox, H * (.6 - .5 * e), .3 * sin(e * pi), .25 * sin(t * 3 + j))
     def count(s, fr, q, t, p, bt, ox, i, fk):
         """n friends pop in one by one with their number"""
-        F = s.F; W, H = F["W"], F["H"]; T = s.tall; l = s.sh.L[q["i"]]; n = int(q.get("n", 3)); L = q["item"]; NUM = "one two three four five six seven eight nine".split(); a0 = l["start"] + .25; a1 = max(a0 + .9, l["words"][-1][1]); at = [s.sh.w(l, NUM[j]) for j in range(n)]; at = at if all(x is not None for x in at) else [a0 + (a1 - a0) * j / max(1, n - 1) for j in range(n)]; o = smooth((min(q["b"], l["end"] + HOLD) - t) / .14)
+        F = s.F; W, H = F["W"], F["H"]; T = s.tall; l = s.sh.L[q["i"]]; n = int(q.get("n", 3)); L = q["item"]; NUM = "one two three four five six seven eight nine ten".split(); a0 = l["start"] + .12; a1 = max(a0 + .9, l["start"] + .62 * (l["end"] - l["start"])); at = [s.sh.w(l, NUM[j]) for j in range(n)]; at = at if all(x is not None for x in at) else [a0 + (a1 - a0) * j / max(1, n - 1) for j in range(n)]; o = smooth((min(q["b"], l["end"] + HOLD) - t) / .14)
         rows = [n] if n <= (5 if not T else 3) else [(n + 1) // 2, n // 2]; m = 0
         for r, c in enumerate(rows):
             for j in range(c):
-                w = min(.17, .60 / c) if not T else .30; x = ((.655 if not T else .5) + (j - (c - 1) / 2) * w) * W + ox; y = ((.735 if len(rows) == 1 else .56 + .26 * r) if not T else (.545 if len(rows) == 1 else .40 + .165 * r)) * H; sc = min(.95, (w * W) / 330) * (1 if len(rows) == 1 else .8); k = (t - at[m] + .06) / .5
-                if k > 0: put(fr, s.shadow, x, y, .55 * sc); put(fr, s.lp(L, (fk + 11 * m) % LOOP), x, y - 18 * abs(sin(bt * pi + m)) * sc, pop(k) * sc, .05 * sin(bt * pi + m), .5, 1 - 40 / 640); put(fr, s.spr(f"n_{m + 1}"), x, y - (400 if not T else 400) * sc, pop(k) * o * .5 * max(.8, sc), .06 * sin(t * 3 + m))
+                w = min(.17, .60 / c) if not T else min(.30, .93 / c); x = ((.655 if not T else .5) + (j - (c - 1) / 2) * w) * W + ox; y = ((.735 if len(rows) == 1 else .56 + .26 * r) if not T else (.475 if len(rows) == 1 else .30 + .17 * r)) * H; sc = min(.95, (w * W) / 330) * (1 if len(rows) == 1 else .8 if not T or c <= 3 else .94); k = (t - at[m] + .06) / .5
+                if k > 0: put(fr, s.shadow, x, y, .55 * sc); put(fr, s.lp(L, (fk + 11 * m) % LOOP), x, y - 18 * abs(sin(bt * pi + m)) * sc, pop(k) * sc, .05 * sin(bt * pi + m), .5, 1 - 40 / 640); put(fr, s.spr(f"n_{m + 1}"), x, y - {"K": 545, "C": 535, "B": 470, "O": 450, "L": 330, "E": 420}.get(L, 400) * sc, pop(k) * o * .5 * max(.8, sc), .06 * sin(t * 3 + m))
                 m += 1
     def lp(s, L, k):
         if (L, k) not in s.c: s.c[(L, k)] = load(f"{s.A}/{L}/{k:05d}.png")

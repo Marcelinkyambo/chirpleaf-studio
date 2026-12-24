@@ -28,8 +28,8 @@ for i, part in enumerate(s["parts"]):
     if only and i not in only: continue
     pj = f"{out}/part{i}.json"; json.dump({"song": {"sections": part["sections"]}}, open(pj, "w")); top = (0, None)
     for k in range(int(os.environ.get("SKIP", 0)), tries):
-        seed = s.get("seed", 100) + i * 50 + k; wav = f"{out}/p{i}_{seed}.wav"; dt = sing(part, seed, ref, wav)
-        txt = subprocess.run([sys.executable, HERE + "/hear.py", pj, wav, "small.en"], capture_output=True, text=True).stdout; open(wav + ".txt", "w").write(txt)
+        seed = s.get("seed", 100) + i * 50 + k; wav = f"{out}/p{i}_{seed}.wav"; done = os.path.exists(wav + ".txt") and "SCORE" in open(wav + ".txt").read(); dt = 0 if done else sing(part, seed, ref, wav)
+        txt = open(wav + ".txt").read() if done else subprocess.run([sys.executable, HERE + "/hear.py", pj, wav, "small.en"], capture_output=True, text=True).stdout; open(wav + ".txt", "w").write(txt)
         sc = float(txt.split("SCORE")[1].split()[0]); print(f"part {i} seed {seed}: score {sc} ({dt:.0f}s)", [l.strip()[11:] for l in txt.splitlines() if "weak line" in l], flush=True)
         if sc > top[0]: top = (sc, wav)
         if sc >= target: break

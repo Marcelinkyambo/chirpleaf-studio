@@ -24,7 +24,15 @@ def letter_grid(lines, ex, P, ph):
     if not I: return {}
     o = max(np.arange(0, 8), key=lambda o: sum(.15 <= (b - o) % 8 <= 1.3 for b in I.values())); return {i: (b - ((b - o) % 8) if (b - o) % 8 <= 2 else np.floor(b + .02)) for i, b in I.items()}
 
-def align(lines, ex, P, ph):
+def heard(wav, part, lines):
+    """word numbers that the listener (whisper) also hears, as a second opinion on words the aligner is unsure of"""
+    import subprocess, difflib
+    f = wav + ".heard.txt"
+    if not os.path.exists(f) or os.path.getmtime(f) < os.path.getmtime(wav): open(f, "w").write(subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + "/hear.py", part, wav, "small.en"], capture_output=True, text=True).stdout)
+    N = dict(zip("1 2 3 4 5 6 7 8 9 10".split(), "one two three four five six seven eight nine ten".split())); t = open(f).read().split("SCORE")[0]; h = [N.get(w, w) for w in re.findall(r"[a-z']+|\d+", re.sub(r"(?m)^\s*[\d.]+\s+[\d.]+\s+", "", t).lower())]; e = [w for l in lines for w in norm(l["sing"])]
+    return {b.a + j for b in difflib.SequenceMatcher(None, e, h, autojunk=False).get_matching_blocks() for j in range(b.size)}
+
+def align(lines, ex, P, ph, also=()):
     """times from the exact aligner; letter names sit on the beat they are sung on"""
     k = 0; out = []; good = 0; B = lambda t: (t - ph) / P; Tm = lambda b: ph + b * P
     LG = letter_grid(lines, ex, P, ph)
@@ -32,7 +40,7 @@ def align(lines, ex, P, ph):
         toks = l["sing"].split(); ws = []
         for tk in toks:
             n = len(norm(tk)); q = ex[k:k + n]
-            if len(q[0][0]) > 2 and max(c for *_, c in q) < -8: print('  not sung, so not shown:', tk, 'in', l['sing'])
+            if len(q[0][0]) > 2 and max(c for *_, c in q) < -8 and k not in also: print('  not sung, so not shown:', tk, 'in', l['sing'])
             else: ws.append([tk, q[0][1], q[-1][2]])
             good += sum(c > -3 or len(w) == 1 for w, _, _, c in q); k += n
         one = [len(norm(w[0])[0]) == 1 and w[0][0].isupper() for w in ws]
@@ -52,7 +60,7 @@ if __name__ == "__main__":
     ep = json.load(open(sys.argv[1])); tk, wd = sys.argv[2:4]; os.makedirs(wd, exist_ok=True); best = json.load(open(tk + "/best.json")); s = ep["song"]
     out = np.zeros((0, 2), np.float32); L = []; B = []; parts = []; F = int(.05 * SR)
     for i, (part, b) in enumerate(zip(s["parts"], best)):
-        a, _ = sf.read(b["wav"], dtype="float32"); ef = b["wav"].replace(".wav", ".exact.json"); os.path.exists(ef) or subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + "/tighten.py", os.path.dirname(b["wav"]) + f"/part{i}.json" if "part" not in b else b["part"], b["wav"]], check=True, capture_output=True); ex = json.load(open(ef)); lines = [l for q in part["sections"] for l in q.get("lines", [])]; P, ph = beats(a.mean(1), s["bpm"]); al, ok = align(lines, ex, P, ph)
+        a, _ = sf.read(b["wav"], dtype="float32"); ef = b["wav"].replace(".wav", ".exact.json"); (os.path.exists(ef) and os.path.getmtime(ef) >= os.path.getmtime(b["wav"])) or subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + "/tighten.py", os.path.dirname(b["wav"]) + f"/part{i}.json" if "part" not in b else b["part"], b["wav"]], check=True, capture_output=True); ex = json.load(open(ef)); lines = [l for q in part["sections"] for l in q.get("lines", [])]; P, ph = beats(a.mean(1), s["bpm"]); pf = os.path.dirname(b["wav"]) + f"/part{i}.json" if "part" not in b else b["part"]; al, ok = align(lines, ex, P, ph, heard(b["wav"], pf, lines))
         snap = lambda t, up: ph + P * (np.ceil if up else np.floor)((t - ph) / P)
         t0 = max(0, snap(al[0]["start"] - (8 if i == 0 else 4) * P, False)); t1 = min(len(a) / SR - .05, snap(al[-1]["end"] + (6 if i == len(best) - 1 else 2.2) * P, True))
         LG = letter_grid(lines, ex, P, ph)

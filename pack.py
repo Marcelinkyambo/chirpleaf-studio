@@ -12,7 +12,7 @@ def thumb(ep, wd, out):
     put(fr, f.shadow, 440, 1010, 1.5); put(fr, g("robin"), 470, 1040, 1.16, 0, .5, 1.); n = len(T.get("big", ""))
     for i in range(n): put(fr, g(f"b{i}"), 960 + 330 * i, 300 + (0, -26, 0, 12)[i], 1.12, (-.09, .02, .1, .1)[i])
     if word: a = g("word"); put(fr, a, 1290, 300, min(1.35, 1130 / a.shape[1], 460 / a.shape[0]), -.03)
-    for i, L in enumerate(T["props"]): x = 930 + 340 * i; put(fr, f.shadow, x, 925, .9); put(fr, g("p" + L), x, 935, T.get("ps", .72), 0, .5, 1.)
+    for i, L in enumerate(T["props"]): x = 930 + 340 * i; a = g("p" + L); put(fr, f.shadow, x, 925, .9); put(fr, a, x, 935, min(T.get("ps", .72), 262 / a.shape[0]), 0, .5, 1.)
     w = cairo_sprite(1100, 170, lambda c: [rr(c, 14, 14 + j, 1070, 128, 64, '#0b2b28', .03) for j in range(12)] + [rr(c, 14, 8, 1070, 128, 64, '#ffffff'), rr(c, 22, 16, 1054, 112, 56, '#ea2f35'), text(c, T["sub"], 549, 108, 96, '#ffffff')]); put(fr, w, 1290, 585, 1.)
     cv2.imwrite(out, cv2.resize(fr, (1280, 720), interpolation=cv2.INTER_AREA), [1, 93]); print(out, os.path.getsize(out) // 1024, "KB")
 def check(wd, v, fm, t0=0., t1=None):

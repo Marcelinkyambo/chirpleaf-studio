@@ -7,7 +7,7 @@ Goal: one new, genuinely different song a day in four parts = 1 landscape video 
 
 ## 2. Write the episode: `episodes/<id>.json`
 Copy the shape of `alphabet.json` or `happy-dance.json`. Four parts of 48-55 s (each part is one Short). Each part: Intro, Verse 1 (4 lines), Chorus (4 lines), Outro. Original words only: no existing song's lyrics or melody, no brands or known characters.
-- Lines of 5-8 easy words, one picture per line, clear rhymes, a chorus that comes back.
+- Lines of 5-8 easy words and at most 36 letters and spaces (longer ones run off the bottom in landscape), one picture per line, clear rhymes, a chorus that comes back.
 - Line kinds
   - picture line: `prop` A-Z (apple butterfly carrot duck egg frog grapes hen ice cream jam kite ladybug moon nest owl pumpkin queen raindrops sun turtle umbrella violin whale fox yoyo zebra), `bg`, `label`, optional `big`
   - dance line: `"scene":"move"`, `move` = clap stomp march flap spin jump bend wiggle sway wave reach freeze robin, optional `card`
@@ -19,8 +19,8 @@ Copy the shape of `alphabet.json` or `happy-dance.json`. Four parts of 48-55 s (
 - Metadata: title under 90 characters with the search phrase first, a description that says what the child practises, 10-13 tags, 3 hashtags, short_titles, and the AI-tools line. Call him Chirpleaf, never a robin: on screen he is a yellow chick.
 
 ## 3. Make it
-`python3 make.py episodes/<id>.json` (resumable; run it again if it stops). It sings, times, animates, films, makes the thumbnail and runs the 11-point check. Takes about 2 hours; start it detached (`setsid nohup ... &`) and wait in the foreground. Never sing and render at the same time: the machine has 7 GB of memory and the run gets killed. If it stops, start the same command again. To stop it on purpose, also run `pkill -f 'engine.py seg'`: leftover workers write to the same files as the next run.
-Look at 12 frames from each video before uploading: nothing cut off, no leftover lyric or picture, no bars, thumbnail readable.
+`python3 make.py episodes/<id>.json` (resumable; run it again if it stops). It sings, times, animates, films, makes the thumbnail and runs the 11-point check. Takes about 2 hours; start it detached (`setsid nohup ... &`) and wait in the foreground. Never sing and render at the same time: the machine has 7 GB of memory and the run gets killed. If it stops, start the same command again. To stop it on purpose, also run `pkill -f 'engine.py'; pkill -f studio.mjs; pkill chrome`: leftover workers write to the same files as the next run.
+If the log says LOOK, a line was sung twice: follow that hint before rendering. Look at 12 frames from each video before uploading: nothing cut off, no leftover lyric or picture, no bars, thumbnail readable.
 
 ## 4. Publish (Marcelin approved public posting with the yellow 3D chick on 23 Dec 2026)
 Zapier's free and trial plans allow 5 YouTube uploads in any 24 hours, so finished videos wait on a shelf and leave oldest first.

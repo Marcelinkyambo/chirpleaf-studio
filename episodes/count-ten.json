@@ -1,0 +1,353 @@
+{
+ "id": "count-ten",
+ "title": "Counting to 10 Song for Kids 🔢 Count With Chirpleaf | Learn Numbers 1 to 10 | Chirpleaf Club",
+ "card": [
+  "Count to",
+  "Ten!"
+ ],
+ "song": {
+  "style": "Cheerful children's counting song, warm friendly female lead vocal singing very clearly, crisp diction, ukulele strumming, hand claps, glockenspiel, upright bass, light shakers, sunny playful folk pop, happy, clean mix",
+  "bpm": 108,
+  "key": "C major",
+  "parts": [
+   {
+    "seconds": 50,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "One red apple on the tree",
+        "scene": "count",
+        "n": 1,
+        "item": "A",
+        "bg": "orchard"
+       },
+       {
+        "sing": "Two green frogs jump up with me",
+        "scene": "count",
+        "n": 2,
+        "item": "F",
+        "bg": "pond"
+       },
+       {
+        "sing": "Three white ducks go quack quack",
+        "scene": "count",
+        "n": 3,
+        "item": "D",
+        "bg": "meadow"
+       },
+       {
+        "sing": "Wave to them and they wave back",
+        "scene": "move",
+        "move": "wave",
+        "card": "Wave!",
+        "bg": "hill"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "Count with me, count with me",
+        "scene": "move",
+        "move": "clap",
+        "card": "Count!",
+        "bg": "party"
+       },
+       {
+        "sing": "Clap your hands, one two three",
+        "scene": "move",
+        "move": "clap",
+        "bg": "party"
+       },
+       {
+        "sing": "Reach up high and bend down low",
+        "scene": "move",
+        "move": "reach",
+        "bg": "party"
+       },
+       {
+        "sing": "One by one and here we go",
+        "scene": "move",
+        "move": "march",
+        "bg": "party"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   },
+   {
+    "seconds": 50,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "Four brown owls sit in a row",
+        "scene": "count",
+        "n": 4,
+        "item": "O",
+        "bg": "night"
+       },
+       {
+        "sing": "Five big carrots start to grow",
+        "scene": "count",
+        "n": 5,
+        "item": "C",
+        "bg": "veg"
+       },
+       {
+        "sing": "Six bright butterflies fly today",
+        "scene": "count",
+        "n": 6,
+        "item": "B",
+        "bg": "meadow"
+       },
+       {
+        "sing": "Jump for joy and shout hooray",
+        "scene": "move",
+        "move": "jump",
+        "card": "Hooray!",
+        "bg": "hill"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "Count with me, count with me",
+        "scene": "move",
+        "move": "clap",
+        "card": "Count!",
+        "bg": "party"
+       },
+       {
+        "sing": "Clap your hands, one two three",
+        "scene": "move",
+        "move": "clap",
+        "bg": "party"
+       },
+       {
+        "sing": "Reach up high and bend down low",
+        "scene": "move",
+        "move": "reach",
+        "bg": "party"
+       },
+       {
+        "sing": "One by one and here we go",
+        "scene": "move",
+        "move": "march",
+        "bg": "party"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   },
+   {
+    "seconds": 50,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "Seven round pumpkins, what a treat",
+        "scene": "count",
+        "n": 7,
+        "item": "P",
+        "bg": "patch"
+       },
+       {
+        "sing": "Eight spotty eggs all clean and neat",
+        "scene": "count",
+        "n": 8,
+        "item": "E",
+        "bg": "barn"
+       },
+       {
+        "sing": "Nine bright kites up in the sky",
+        "scene": "count",
+        "n": 9,
+        "item": "K",
+        "bg": "sunny"
+       },
+       {
+        "sing": "Flap your wings and fly so high",
+        "scene": "move",
+        "move": "flap",
+        "card": "Flap!",
+        "bg": "hill"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "Count with me, count with me",
+        "scene": "move",
+        "move": "clap",
+        "card": "Count!",
+        "bg": "party"
+       },
+       {
+        "sing": "Clap your hands, one two three",
+        "scene": "move",
+        "move": "clap",
+        "bg": "party"
+       },
+       {
+        "sing": "Reach up high and bend down low",
+        "scene": "move",
+        "move": "reach",
+        "bg": "party"
+       },
+       {
+        "sing": "One by one and here we go",
+        "scene": "move",
+        "move": "march",
+        "bg": "party"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   },
+   {
+    "seconds": 50,
+    "sections": [
+     {
+      "tag": "Intro"
+     },
+     {
+      "tag": "Verse 1",
+      "lines": [
+       {
+        "sing": "Ten little ladybugs on the ground",
+        "scene": "count",
+        "n": 10,
+        "item": "L",
+        "bg": "meadow"
+       },
+       {
+        "sing": "Ten little ladybugs on the ground",
+        "scene": "count",
+        "n": 10,
+        "item": "L",
+        "bg": "meadow"
+       },
+       {
+        "sing": "Count them all and turn around",
+        "scene": "move",
+        "move": "spin",
+        "card": "Turn!",
+        "bg": "hill"
+       },
+       {
+        "sing": "One to ten, we know them all",
+        "scene": "move",
+        "move": "jump",
+        "card": "1 to 10!",
+        "bg": "sunny"
+       },
+       {
+        "sing": "Clap for big and clap for small",
+        "scene": "move",
+        "move": "clap",
+        "card": "Clap!",
+        "bg": "orchard"
+       }
+      ]
+     },
+     {
+      "tag": "Chorus",
+      "lines": [
+       {
+        "sing": "Count with me, count with me",
+        "scene": "move",
+        "move": "clap",
+        "card": "Count!",
+        "bg": "party"
+       },
+       {
+        "sing": "Clap your hands, one two three",
+        "scene": "move",
+        "move": "clap",
+        "bg": "party"
+       },
+       {
+        "sing": "Reach up high and bend down low",
+        "scene": "move",
+        "move": "reach",
+        "bg": "party"
+       },
+       {
+        "sing": "Now we count to ten, hooray",
+        "scene": "move",
+        "move": "jump",
+        "card": "Hooray!",
+        "bg": "party"
+       }
+      ]
+     },
+     {
+      "tag": "Outro"
+     }
+    ]
+   }
+  ]
+ },
+ "thumb": {
+  "bg": "party",
+  "word": "1 2 3",
+  "color": "#ff5a4e",
+  "sub": "Count to 10!",
+  "props": [
+   "A",
+   "D",
+   "F"
+  ],
+  "ps": 0.64
+ },
+ "description": "Count from 1 to 10 with Chirpleaf! 🔢🎶\n\nEvery number has something new to count: one red apple, two jumping frogs, three white ducks, all the way to ten little ladybugs. Watch the number appear, count along out loud, then clap, reach and march in the chorus.\n\nWhat children practise:\n• Saying the numbers 1 to 10 in order\n• Counting one object at a time\n• Matching a number to a group\n• Moving and clapping to a steady beat\n\nGrown-ups: pause on a picture and ask \"How many can you see?\"\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#CountingSong #LearnToCount #PreschoolSongs",
+ "tags": [
+  "counting song",
+  "count to 10",
+  "numbers song",
+  "learn numbers",
+  "counting for kids",
+  "numbers 1 to 10",
+  "learn to count",
+  "preschool songs",
+  "toddler learning",
+  "preschool math",
+  "kids songs",
+  "chirpleaf club"
+ ],
+ "short_titles": [
+  "Count 1, 2, 3! 🍎🐸 Counting Song with Chirpleaf #Shorts",
+  "Count 4, 5, 6! 🦉🥕 Counting Song with Chirpleaf #Shorts",
+  "Count 7, 8, 9! 🎃🪁 Counting Song with Chirpleaf #Shorts",
+  "Can you count to 10? 🐞 Counting Song with Chirpleaf #Shorts"
+ ],
+ "short_description": "Count along with Chirpleaf! 🔢 The full count to 10 song is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#CountingSong #LearnToCount #Shorts"
+}
