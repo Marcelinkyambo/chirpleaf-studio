@@ -218,6 +218,121 @@
    ],
    "thumbnail": null,
    "state": "waiting"
+  },
+  {
+   "path": "out/count-ten/up/count-ten.mp4",
+   "set": "count-ten",
+   "format": "wide",
+   "title": "Counting to 10 Song for Kids 🔢 Count With Chirpleaf | Learn Numbers 1 to 10 | Chirpleaf Club",
+   "description": "Count from 1 to 10 with Chirpleaf! 🔢🎶\n\nEvery number has something new to count: one red apple, two jumping frogs, three white ducks, all the way to ten little ladybugs. Watch the number appear, count along out loud, then clap, reach and march in the chorus.\n\nWhat children practise:\n• Saying the numbers 1 to 10 in order\n• Counting one object at a time\n• Matching a number to a group\n• Moving and clapping to a steady beat\n\nGrown-ups: pause on a picture and ask \"How many can you see?\"\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#CountingSong #LearnToCount #PreschoolSongs",
+   "tags": [
+    "counting song",
+    "count to 10",
+    "numbers song",
+    "learn numbers",
+    "counting for kids",
+    "numbers 1 to 10",
+    "learn to count",
+    "preschool songs",
+    "toddler learning",
+    "preschool math",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": "out/count-ten/up/count-ten.jpg",
+   "state": "waiting"
+  },
+  {
+   "path": "out/count-ten/up/count-ten_short1.mp4",
+   "set": "count-ten",
+   "format": "tall",
+   "title": "Count 1, 2, 3! 🍎🐸 Counting Song with Chirpleaf #Shorts",
+   "description": "Count along with Chirpleaf! 🔢 The full count to 10 song is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#CountingSong #LearnToCount #Shorts",
+   "tags": [
+    "counting song",
+    "count to 10",
+    "numbers song",
+    "learn numbers",
+    "counting for kids",
+    "numbers 1 to 10",
+    "learn to count",
+    "preschool songs",
+    "toddler learning",
+    "preschool math",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  },
+  {
+   "path": "out/count-ten/up/count-ten_short2.mp4",
+   "set": "count-ten",
+   "format": "tall",
+   "title": "Count 4, 5, 6! 🦉🥕 Counting Song with Chirpleaf #Shorts",
+   "description": "Count along with Chirpleaf! 🔢 The full count to 10 song is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#CountingSong #LearnToCount #Shorts",
+   "tags": [
+    "counting song",
+    "count to 10",
+    "numbers song",
+    "learn numbers",
+    "counting for kids",
+    "numbers 1 to 10",
+    "learn to count",
+    "preschool songs",
+    "toddler learning",
+    "preschool math",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  },
+  {
+   "path": "out/count-ten/up/count-ten_short3.mp4",
+   "set": "count-ten",
+   "format": "tall",
+   "title": "Count 7, 8, 9! 🎃🪁 Counting Song with Chirpleaf #Shorts",
+   "description": "Count along with Chirpleaf! 🔢 The full count to 10 song is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#CountingSong #LearnToCount #Shorts",
+   "tags": [
+    "counting song",
+    "count to 10",
+    "numbers song",
+    "learn numbers",
+    "counting for kids",
+    "numbers 1 to 10",
+    "learn to count",
+    "preschool songs",
+    "toddler learning",
+    "preschool math",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
+  },
+  {
+   "path": "out/count-ten/up/count-ten_short4.mp4",
+   "set": "count-ten",
+   "format": "tall",
+   "title": "Can you count to 10? 🐞 Counting Song with Chirpleaf #Shorts",
+   "description": "Count along with Chirpleaf! 🔢 The full count to 10 song is on our channel.\n\nOriginal song, character and animation by Chirpleaf Club. Music and vocals made with AI tools.\n\n#CountingSong #LearnToCount #Shorts",
+   "tags": [
+    "counting song",
+    "count to 10",
+    "numbers song",
+    "learn numbers",
+    "counting for kids",
+    "numbers 1 to 10",
+    "learn to count",
+    "preschool songs",
+    "toddler learning",
+    "preschool math",
+    "kids songs",
+    "chirpleaf club"
+   ],
+   "thumbnail": null,
+   "state": "waiting"
   }
  ],
  "uploads": [

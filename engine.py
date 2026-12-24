@@ -395,8 +395,9 @@ class Film:
         key = {"spin": "round"}.get(mv, mv)[:4]; hits = [a for w, a, b in l["words"] if w.lower().startswith(key)]; hits = hits[1:] if len(hits) > 2 else []
         cnt = [a for w, a, b in l["words"] if w.lower().strip(",.!?") in ("one", "two", "three")]
         for j, a in enumerate(hits or cnt):
-            k = (t - a + .04) / .4; e = smooth((a + .75 - t) / .15)
-            if k > 0 and e > 0 and j < 9: put(fr, s.spr(f"n_{j + 1}"), W / 2 + (-1) ** j * (390 if not T else 360) + ox, base - (520 if not T else 660), pop(k) * e * .62, .1 * sin(t * 5 + j)); [put(fr, s.spr("starffd23c"), W / 2 + ox + cos(m * pi / 4 + j) * (230 + 150 * k), base - 230 + sin(m * pi / 4 + j) * (200 + 120 * k), .2 * sin(clamp(k / 1.6) * pi)) for m in range(8)]
+            k = (t - a + .04) / .4; e = smooth((a + .75 - t) / .15); z = (-1) ** j * (390 if not T else 360); up = 0
+            if not hits and len(cnt) == 3: z = (j - 1) * (390 if not T else 360); up = (j == 1) * (245 if not T else 330); e = o      # "one two three" reads left to right and stays
+            if k > 0 and e > 0 and j < 9: put(fr, s.spr(f"n_{j + 1}"), W / 2 + z + ox, base - (520 if not T else 660) - up, pop(k) * e * .62, .1 * sin(t * 5 + j)); [put(fr, s.spr("starffd23c"), W / 2 + ox + cos(m * pi / 4 + j) * (230 + 150 * k), base - 230 + sin(m * pi / 4 + j) * (200 + 120 * k), .2 * sin(clamp(k / 1.6) * pi)) for m in range(8)]
         if not ice:
             for j in range(6): e = (t * .22 + j / 6) % 1; put(fr, s.spr("note" + COL[j % 5][1:]), ((j * .37 + .12) % 1) * W + 30 * sin(t * 2 + j) + ox, H * (.6 - .5 * e), .3 * sin(e * pi), .25 * sin(t * 3 + j))
     def count(s, fr, q, t, p, bt, ox, i, fk):
